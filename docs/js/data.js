@@ -4,7 +4,7 @@ window.SITE = {
  "socials": [
   {
    "label": "Instagram",
-   "url": "https://www.instagram.com/josh.ai7/"
+   "url": "https://www.instagram.com/josh.aiff/"
   },
   {
    "label": "LinkedIn",
@@ -231,6 +231,12 @@ window.SITE = {
  ],
  "videos": [
   {
+   "title": "Demo Reel",
+   "vimeo": "1254629111",
+   "thumb": "assets/videos/demo-reel.jpg",
+   "desc": ""
+  },
+  {
    "title": "Cullen",
    "yt": "gFKeyjRfJ6o",
    "desc": "I had the pleasure of taking care of Cullen a couple of weeks after I just bought my cinema camera, this is me having fun with a beautiful cat."
@@ -290,6 +296,23 @@ window.SITE = {
     "Director"
    ],
    "award": null
+  },
+  {
+   "title": "If I Told You",
+   "type": "Short film",
+   "poster": "assets/films/if-i-told-you.jpg",
+   "roles": [
+    "Boom Operator",
+    "BTS Photographer",
+    "BTS Videographer"
+   ],
+   "award": null,
+   "desc": "Worked as the boom operator, and BTS photography and videographer.",
+   "screenings": [
+    { "festival": "14th Toronto Shorts International Film Festival", "date": "September 5, 2026" },
+    { "festival": "2026 Toronto Latin American Film Festival", "date": "October 25, 2026" }
+   ],
+   "link": { "label": "Follow the film on Instagram", "url": "https://www.instagram.com/ifitoldyou_film/" }
   }
  ],
  "tracks": [

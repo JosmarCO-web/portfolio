@@ -19,8 +19,8 @@
 <script>
 createHub(document.getElementById('hub'), {
   items: SITE.videos, dock: true, backLabel: 'All videos',
-  thumb: function (v) { return ytThumb(v.yt); },
-  thumbFallback: function (img, v) { ytThumbFallback(img, v.yt); },
+  thumb: function (v) { return v.thumb || ytThumb(v.yt); },
+  thumbFallback: function (img, v) { if (v.yt) ytThumbFallback(img, v.yt); },
   info: function (v) { return '<div><h2>' + esc(v.title) + '</h2>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + '</div>'; }
 });
 </script>

@@ -10,7 +10,7 @@
 </head>
 <body data-page="filmography">
 <main>
-  <div class="page-head"><div class="label">Directed &amp; authored work</div><h1>Filmography</h1></div>
+  <div class="page-head"><div class="label">Selected film work</div><h1>Filmography</h1></div>
   <section id="hub"></section>
 </main>
 <script src="js/data.js"></script>
@@ -23,9 +23,15 @@ createHub(document.getElementById('hub'), {
   sub: function (f) { return f.type; },
   badge: function (f) { return f.award ? '<span class="badge">' + esc(f.award.name.replace(' Award','')) + ' ' + f.award.year + '</span>' : ''; },
   info: function (f) {
-    return '<div><div class="label">' + esc(f.type) + '</div><h2 style="margin-top:8px">' + esc(f.title) + '</h2></div>' +
+    return '<div><div class="label">' + esc(f.type) + '</div><h2 style="margin-top:8px">' + esc(f.title) + '</h2>' +
+      (f.desc ? '<p class="film-desc">' + esc(f.desc) + '</p>' : '') +
+      (f.link ? '<a class="film-link" href="' + f.link.url + '" target="_blank" rel="noopener">' + esc(f.link.label) + ' ↗</a>' : '') +
+      '</div>' +
       '<dl><dt>' + (f.roles.length > 1 ? 'Roles' : 'Role') + '</dt><dd>' + esc(f.roles.join(', ')) + '</dd>' +
       (f.award ? '<dt>Award</dt><dd class="award">' + esc(f.award.name + ' — ' + f.award.by + ', ' + f.award.year) + '</dd>' : '') +
+      (f.screenings ? '<dt>Screened at</dt><dd>' + f.screenings.map(function (s) {
+        return '<div class="screening">' + esc(s.festival) + '<span>' + esc(s.date) + '</span></div>';
+      }).join('') + '</dd>' : '') +
       '</dl>';
   }
 });

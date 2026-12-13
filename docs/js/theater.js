@@ -56,19 +56,31 @@ window.createHub = function (el, o) {
     anim.onfinish = function () { done(); requestAnimationFrame(function () { g.remove(); }); };
   }
   function setPlayerPoster(it) {
+    if (!it.yt && !it.vimeo) {
+      // No video for this project: show its poster instead of a player
+      player.classList.add('no-video');
+      player.innerHTML = '<img class="bg" alt="" src="' + it.poster + '"><img class="fg" alt="' + esc(it.title) + ' poster" src="' + it.poster + '">';
+      return;
+    }
+    player.classList.remove('no-video');
+    if (it.vimeo) { player.innerHTML = '<img alt="" src="' + it.thumb + '">'; return; }
     player.innerHTML = '<img alt="" src="' + ytThumb(it.yt) + '">';
     var pi = player.querySelector('img');
     pi.onerror = function () { ytThumbFallback(pi, it.yt); };
   }
   function startVideo(it) {
+    if (!it.yt && !it.vimeo) return;
     if (window.isLocalFile) {
+      var url = it.vimeo ? 'https://vimeo.com/' + it.vimeo : 'https://youtu.be/' + it.yt;
       player.insertAdjacentHTML('beforeend',
         '<div class="local-note"><div>Video playback turns on once the site is online.</div>' +
-        '<a href="https://youtu.be/' + it.yt + '" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>');
+        '<a href="' + url + '" target="_blank" rel="noopener">Watch on ' + (it.vimeo ? 'Vimeo' : 'YouTube') + ' ↗</a></div>');
       return;
     }
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + it.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.src = it.vimeo
+      ? 'https://player.vimeo.com/video/' + it.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1'
+      : 'https://www.youtube-nocookie.com/embed/' + it.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
     f.title = it.title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
