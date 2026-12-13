@@ -238,12 +238,14 @@ window.SITE = {
   },
   {
    "title": "Cullen",
-   "yt": "gFKeyjRfJ6o",
+   "vimeo": "1241820629",
+   "thumb": "assets/videos/cullen.jpg",
    "desc": "I had the pleasure of taking care of Cullen a couple of weeks after I just bought my cinema camera, this is me having fun with a beautiful cat."
   },
   {
    "title": "Day At Em’s",
-   "yt": "ddfuPlLLUHE",
+   "vimeo": "1107501974",
+   "thumb": "assets/videos/day-at-ems.jpg",
    "desc": "A day out with friends, short video practice."
   },
   {
